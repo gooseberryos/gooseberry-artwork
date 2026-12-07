@@ -58,5 +58,15 @@ for v in light dark; do
 	rm -f "$OUT/wallpapers/wp.png"
 done
 
+# Plymouth boot splash (theme "gooseberry"): logo and password dialog parts.
+# Plymouth scales nothing at 1x, so the logo is rendered at its display size.
+P="$OUT/plymouth"
+mkdir -p "$P"
+render logo.svg 128 128 "$P/watermark.png"
+for f in entry bullet lock box; do
+	sz=$(sed -n 's/.*width="\([0-9]*\)" height="\([0-9]*\)".*/\1 \2/p' "$SRC/plymouth/$f.svg" | head -1)
+	render "plymouth/$f.svg" ${sz% *} ${sz#* } "$P/$f.png"
+done
+
 echo "Assets written to $OUT"
 find "$OUT" -type f | sort
