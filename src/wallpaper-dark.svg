@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160">
+  <title>Gooseberry OS wallpaper (dark)</title>
+  <!-- A very large, tilted, translucent gooseberry seen up close: only its curved
+       veins and soft inner light are in frame. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1114"/>
+      <stop offset="0.55" stop-color="#101814"/>
+      <stop offset="1" stop-color="#14231a"/>
+    </linearGradient>
+    <radialGradient id="flesh" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7cc95a" stop-opacity="0.34"/>
+      <stop offset="0.6" stop-color="#3f8f3e" stop-opacity="0.20"/>
+      <stop offset="0.92" stop-color="#2a6a2e" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#2a6a2e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="core" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#d4f2ae" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#d4f2ae" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#9ad673" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#9ad673" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur8" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="blur40" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="40"/></filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="11"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.03 0"/>
+    </filter>
+    <clipPath id="skin"><ellipse cx="0" cy="0" rx="2300" ry="2500"/></clipPath>
+  </defs>
+
+  <rect width="3840" height="2160" fill="url(#bg)"/>
+  <ellipse cx="3300" cy="300" rx="1400" ry="1000" fill="url(#glow)"/>
+
+  <!-- the berry: centre below the bottom-left corner, tilted -->
+  <g transform="translate(900 2650) rotate(-28)">
+    <ellipse cx="0" cy="0" rx="2300" ry="2500" fill="url(#flesh)"/>
+    <ellipse cx="-300" cy="-700" rx="1300" ry="1200" fill="url(#core)" filter="url(#blur40)"/>
+    <g clip-path="url(#skin)" fill="none" stroke="#e8ffd0" stroke-linecap="round" filter="url(#blur8)">
+      <path d="M0 -2500 C -40 -800, -40 800, 0 2500" stroke-opacity="0.16" stroke-width="12"/>
+      <path d="M0 -2500 C -760 -1300, -760 1300, -80 2500" stroke-opacity="0.13" stroke-width="12"/>
+      <path d="M0 -2500 C 760 -1300, 760 1300, 80 2500" stroke-opacity="0.13" stroke-width="12"/>
+      <path d="M0 -2500 C -1400 -1250, -1400 1250, -160 2500" stroke-opacity="0.10" stroke-width="12"/>
+      <path d="M0 -2500 C 1400 -1250, 1400 1250, 160 2500" stroke-opacity="0.10" stroke-width="12"/>
+      <path d="M0 -2500 C -1950 -1150, -1950 1150, -240 2500" stroke-opacity="0.07" stroke-width="12"/>
+      <path d="M0 -2500 C 1950 -1150, 1950 1150, 240 2500" stroke-opacity="0.07" stroke-width="12"/>
+    </g>
+    <ellipse cx="0" cy="0" rx="2296" ry="2496" fill="none" stroke="#c8f0a4" stroke-opacity="0.12" stroke-width="8" filter="url(#blur8)"/>
+  </g>
+
+  <rect width="3840" height="2160" filter="url(#grain)"/>
+</svg>
