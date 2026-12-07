@@ -1,0 +1,52 @@
+#!/bin/sh
+# Generates every raster asset from the SVG sources in src/.
+# Needs: google-chrome (or chromium) for rendering, ImageMagick 7 (magick) for ICO/WebP.
+set -eu
+cd "$(dirname "$0")"
+SRC="$PWD/src"
+OUT="$PWD/build"
+CHROME="${CHROME:-$(command -v google-chrome || command -v chromium || command -v chromium-browser)}"
+
+rm -rf "$OUT"
+mkdir -p "$OUT/web"
+
+# render SVG W H OUT.png: draw an SVG at an exact pixel size, transparent background
+render() {
+	url="file://$SRC/render.html#$(python3 -c 'import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))' "file://$SRC/$1")"
+	"$CHROME" --headless=new --disable-gpu --hide-scrollbars --default-background-color=00000000 \
+		--window-size="$2,$3" --screenshot="$4" "$url" >/dev/null 2>&1
+}
+
+# Icon theme: symbol for small sizes, full logo from 48 px up
+for s in 16 22 24 32 48 64 128 256 512; do
+	d="$OUT/icons/hicolor/${s}x${s}/apps"
+	mkdir -p "$d"
+	if [ "$s" -le 32 ]; then src=symbol.svg; else src=logo.svg; fi
+	render "$src" "$s" "$s" "$d/gooseberry.png"
+done
+mkdir -p "$OUT/icons/hicolor/scalable/apps" "$OUT/icons/hicolor/symbolic/apps"
+cp "$SRC/logo.svg" "$OUT/icons/hicolor/scalable/apps/gooseberry.svg"
+cp "$SRC/logo-mono.svg" "$OUT/icons/hicolor/symbolic/apps/gooseberry-symbolic.svg"
+
+# Web
+W="$OUT/web"
+cp "$SRC/logo.svg" "$W/logo.svg"
+cp "$SRC/symbol.svg" "$W/favicon.svg"
+render symbol.svg 16 16 "$W/f16.png"
+render symbol.svg 32 32 "$W/f32.png"
+render logo.svg 48 48 "$W/f48.png"
+magick "$W/f16.png" "$W/f32.png" "$W/f48.png" "$W/favicon.ico"
+rm -f "$W"/f16.png "$W"/f32.png "$W"/f48.png
+render logo.svg 192 192 "$W/icon-192.png"
+render logo.svg 512 512 "$W/icon-512.png"
+# Apple touch icon: no transparency, logo on paper with margin
+render logo.svg 140 140 "$W/t.png"
+magick -size 180x180 xc:'#f7f9f6' "$W/t.png" -gravity center -composite "$W/apple-touch-icon.png"
+rm -f "$W/t.png"
+# Social card 1200x630 (rendered from HTML: needs Cantarell installed)
+"$CHROME" --headless=new --disable-gpu --hide-scrollbars --window-size=1200,630 \
+	--screenshot="$W/social.png" "file://$SRC/social.html" >/dev/null 2>&1
+magick "$W/social.png" -quality 88 "$W/social.webp"
+
+echo "Assets written to $OUT"
+find "$OUT" -type f | sort
