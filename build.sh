@@ -48,13 +48,15 @@ rm -f "$W/t.png"
 	--screenshot="$W/social.png" "file://$SRC/social.html" >/dev/null 2>&1
 magick "$W/social.png" -quality 88 "$W/social.webp"
 
-# Wallpapers (first pass: dark, 16:9). Rendered once at 4K, then scaled.
+# Wallpapers (first pass: light and dark, 16:9). Rendered once at 4K, then scaled.
 mkdir -p "$OUT/wallpapers"
-render wallpaper-dark.svg 3840 2160 "$OUT/wallpapers/wp.png"
-magick "$OUT/wallpapers/wp.png" -quality 92 "$OUT/wallpapers/gooseberry-dark-3840x2160.jpg"
-magick "$OUT/wallpapers/wp.png" -resize 1920x1080 -quality 92 "$OUT/wallpapers/gooseberry-dark-1920x1080.jpg"
-magick "$OUT/wallpapers/wp.png" -resize 1920x1080 -quality 82 "$W/wallpaper-dark.webp"
-rm -f "$OUT/wallpapers/wp.png"
+for v in light dark; do
+	render "wallpaper-$v.svg" 3840 2160 "$OUT/wallpapers/wp.png"
+	magick "$OUT/wallpapers/wp.png" -quality 92 "$OUT/wallpapers/gooseberry-$v-3840x2160.jpg"
+	magick "$OUT/wallpapers/wp.png" -resize 1920x1080 -quality 92 "$OUT/wallpapers/gooseberry-$v-1920x1080.jpg"
+	magick "$OUT/wallpapers/wp.png" -resize 1920x1080 -quality 82 "$W/wallpaper-$v.webp"
+	rm -f "$OUT/wallpapers/wp.png"
+done
 
 echo "Assets written to $OUT"
 find "$OUT" -type f | sort
