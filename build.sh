@@ -48,11 +48,15 @@ rm -f "$W/t.png"
 	--screenshot="$W/social.png" "file://$SRC/social.html" >/dev/null 2>&1
 magick "$W/social.png" -quality 88 "$W/social.webp"
 
-# Wallpapers (first pass: light and dark, 16:9). Rendered once at 4K, then scaled.
+# Wallpapers: light and dark, 16:9, rendered once at 4K, then scaled. The
+# desktop scales them to cover any screen (16:10, 4:3, 21:9 crop the
+# sides or the top). The OS ships the 2560x1440 ones: sharp up to
+# 1440p and 2560x1600 laptops, 4 times less memory to decode than 4K.
 mkdir -p "$OUT/wallpapers"
 for v in light dark; do
 	render "wallpaper-$v.svg" 3840 2160 "$OUT/wallpapers/wp.png"
 	magick "$OUT/wallpapers/wp.png" -quality 92 "$OUT/wallpapers/gooseberry-$v-3840x2160.jpg"
+	magick "$OUT/wallpapers/wp.png" -resize 2560x1440 -quality 90 "$OUT/wallpapers/gooseberry-$v-2560x1440.jpg"
 	magick "$OUT/wallpapers/wp.png" -resize 1920x1080 -quality 92 "$OUT/wallpapers/gooseberry-$v-1920x1080.jpg"
 	magick "$OUT/wallpapers/wp.png" -resize 1920x1080 -quality 82 "$W/wallpaper-$v.webp"
 	rm -f "$OUT/wallpapers/wp.png"
